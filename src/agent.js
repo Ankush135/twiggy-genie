@@ -27,11 +27,30 @@ export async function chat(u, session, text, emit = () => {}) {
     ["nonveg", "eggetarian"].includes(u.diet)
   )
     session.diet = "veg";
-  const who = {
+    const who = {
     ...u,
     diet: session.diet ?? u.diet,
     allergens: [...[u.allergens ?? []].flat(), ...session.avoid],
   };
+
+  if (YES.test(text) && prior) {
+    let out;
+    if (prior.high_value && !prior.asked) {
+      prior.asked = session.turn;
+      return { reply: 'This order is over ₹2000. Type "yes" again to confirm.', ...stats };
+    }
+    try {
+      out = tools.place_order[3](who, { confirmation_id: prior.confirmation_id, confirm_high_value: prior.high_value });
+    } catch (e) {
+      out = { error: e.message };
+    }
+    session.pending = null;
+    stats.calls.push({ name: 'place_order', ok: !out.error });
+    emit({ tool: 'place_order', out });
+    const reply = out.error ? `Could not place the order: ${out.error}` : `Order placed! ID: ${out.order_id}. Total: ₹${out.total}.`;
+    session.messages = [{ role: 'system', content: SYS }, { role: 'assistant', content: reply }];
+    return { reply, ...stats };
+  }
   for (let i = 0; i < 8; i++) {
     let res;
     for (let tries = 0; tries < 4; tries++) {
