@@ -33,6 +33,20 @@ export async function chat(u, session, text, emit = () => {}) {
     allergens: [...[u.allergens ?? []].flat(), ...session.avoid],
   };
 
+    if (YES.test(text) && !prior) {
+    try {
+      const out = tools.preview_order[3](who, {});
+      session.pending = out;
+      emit({ tool: 'preview_order', out });
+      const items = out.items.map(i => `${i.qty} × ${i.name} (₹${i.price * i.qty})`).join('\n');
+      const reply = `Please check your order:\n${items}\nTotal: ₹${out.total}\nType "yes" to confirm.`;
+      session.messages.push({ role: 'assistant', content: reply });
+      return { reply, ...stats };
+    } catch {
+      // empty cart: let the model handle it
+    }
+  }
+
   if (YES.test(text) && prior) {
     let out;
     if (prior.high_value && !prior.asked) {
