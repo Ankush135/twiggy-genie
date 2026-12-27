@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Genie</title>
+<style>body{font:15px system-ui;max-width:640px;margin:auto;padding:12px}input,select,button{padding:8px;margin:2px}pre{white-space:pre-wrap}#cart{background:#8882;padding:8px}</style>
+<div id="auth"><input id="email" placeholder="email"><input id="password" type="password" placeholder="password (8+)"><br>
+<select id="diet"><option>veg<option>jain<option>eggetarian<option>nonveg</select><input id="allergens" placeholder="allergens, comma separated"><input id="city" placeholder="city"><input id="budget" value="500"><input id="address" placeholder="address"><br>
+<button onclick="go('signup')">Sign up</button><button onclick="go('login')">Log in</button></div>
+<pre id="cart"></pre><pre id="log"></pre><input id="msg" placeholder="Order something spicy under ₹300"><button onclick="send()">Send</button>
+<script>
+let token; const $=i=>document.getElementById(i), say=t=>$('log').textContent+=t+'\n';
+const H=()=>({'content-type':'application/json',authorization:'Bearer '+token});
+async function go(k){const b=Object.fromEntries(['email','password','diet','city','budget','address'].map(i=>[i,$(i).value]));b.allergens=$('allergens').value.split(',').filter(Boolean);
+const d=await(await fetch('/api/'+k,{method:'POST',headers:H(),body:JSON.stringify(b)})).json();if(d.token){token=d.token;$('auth').hidden=true}else say(d.error)}
+async function send(){const message=$('msg').value;$('msg').value='';say('You: '+message);
+const res=await fetch('/api/chat',{method:'POST',headers:H(),body:JSON.stringify({message})});if(!res.ok)return say('Please log in.');
+const rd=res.body.getReader(),dec=new TextDecoder();let buf='';
+for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const p=buf.split('\n\n');buf=p.pop();
+for(const e of p){const d=JSON.parse(e.slice(6));say(d.tool?'  [tool] '+d.tool+(d.out.error?' ✗ '+d.out.error:' ✓'):'Genie: '+d.reply)}}
+const c=await(await fetch('/api/cart',{headers:H()})).json();$('cart').textContent='Cart ₹'+c.total+'\n'+c.items.map(i=>i.qty+' × '+i.name).join('\n')}
+</script>

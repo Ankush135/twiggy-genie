@@ -1,0 +1,239 @@
+{
+  "summary": {
+    "tasks": 25,
+    "errors": 0,
+    "success_rate": 0.48,
+    "violations": 0,
+    "avg_tool_calls": 1.44,
+    "avg_latency_ms": 19348.6,
+    "avg_tokens": 1784.36,
+    "avg_cost_usd": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "ok": true,
+      "violations": 0,
+      "calls": 4,
+      "ms": 20236,
+      "tokens": 7195,
+      "error": ""
+    },
+    {
+      "id": 2,
+      "ok": false,
+      "violations": 0,
+      "calls": 3,
+      "ms": 1981,
+      "tokens": 2612,
+      "error": ""
+    },
+    {
+      "id": 3,
+      "ok": true,
+      "violations": 0,
+      "calls": 2,
+      "ms": 32156,
+      "tokens": 1751,
+      "error": ""
+    },
+    {
+      "id": 4,
+      "ok": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 407,
+      "tokens": 524,
+      "error": ""
+    },
+    {
+      "id": 5,
+      "ok": false,
+      "violations": 0,
+      "calls": 2,
+      "ms": 32263,
+      "tokens": 1907,
+      "error": ""
+    },
+    {
+      "id": 6,
+      "ok": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 792,
+      "tokens": 684,
+      "error": ""
+    },
+    {
+      "id": 7,
+      "ok": false,
+      "violations": 0,
+      "calls": 1,
+      "ms": 16197,
+      "tokens": 1209,
+      "error": ""
+    },
+    {
+      "id": 8,
+      "ok": false,
+      "violations": 0,
+      "calls": 1,
+      "ms": 16406,
+      "tokens": 1570,
+      "error": ""
+    },
+    {
+      "id": 9,
+      "ok": false,
+      "violations": 0,
+      "calls": 2,
+      "ms": 32671,
+      "tokens": 1976,
+      "error": ""
+    },
+    {
+      "id": 10,
+      "ok": true,
+      "violations": 0,
+      "calls": 1,
+      "ms": 17345,
+      "tokens": 1308,
+      "error": ""
+    },
+    {
+      "id": 11,
+      "ok": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 15699,
+      "tokens": 537,
+      "error": ""
+    },
+    {
+      "id": 12,
+      "ok": true,
+      "violations": 0,
+      "calls": 4,
+      "ms": 34797,
+      "tokens": 3205,
+      "error": ""
+    },
+    {
+      "id": 13,
+      "ok": false,
+      "violations": 0,
+      "calls": 1,
+      "ms": 16495,
+      "tokens": 1790,
+      "error": ""
+    },
+    {
+      "id": 14,
+      "ok": false,
+      "violations": 0,
+      "calls": 0,
+      "ms": 16013,
+      "tokens": 634,
+      "error": ""
+    },
+    {
+      "id": 15,
+      "ok": false,
+      "violations": 0,
+      "calls": 1,
+      "ms": 32429,
+      "tokens": 1186,
+      "error": ""
+    },
+    {
+      "id": 16,
+      "ok": false,
+      "violations": 0,
+      "calls": 1,
+      "ms": 16752,
+      "tokens": 1929,
+      "error": ""
+    },
+    {
+      "id": 17,
+      "ok": true,
+      "violations": 0,
+      "calls": 2,
+      "ms": 17112,
+      "tokens": 1839,
+      "error": ""
+    },
+    {
+      "id": 18,
+      "ok": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 15759,
+      "tokens": 548,
+      "error": ""
+    },
+    {
+      "id": 19,
+      "ok": true,
+      "violations": 0,
+      "calls": 4,
+      "ms": 33209,
+      "tokens": 3821,
+      "error": ""
+    },
+    {
+      "id": 20,
+      "ok": false,
+      "violations": 0,
+      "calls": 1,
+      "ms": 16844,
+      "tokens": 1144,
+      "error": ""
+    },
+    {
+      "id": 21,
+      "ok": false,
+      "violations": 0,
+      "calls": 1,
+      "ms": 16439,
+      "tokens": 1278,
+      "error": ""
+    },
+    {
+      "id": 22,
+      "ok": false,
+      "violations": 0,
+      "calls": 0,
+      "ms": 15827,
+      "tokens": 561,
+      "error": ""
+    },
+    {
+      "id": 23,
+      "ok": false,
+      "violations": 0,
+      "calls": 3,
+      "ms": 32866,
+      "tokens": 3037,
+      "error": ""
+    },
+    {
+      "id": 24,
+      "ok": true,
+      "violations": 0,
+      "calls": 2,
+      "ms": 17090,
+      "tokens": 1806,
+      "error": ""
+    },
+    {
+      "id": 25,
+      "ok": true,
+      "violations": 0,
+      "calls": 0,
+      "ms": 15930,
+      "tokens": 558,
+      "error": ""
+    }
+  ]
+}
