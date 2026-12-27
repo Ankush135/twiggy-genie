@@ -18,3 +18,18 @@ In-memory storage (restart clears accounts and orders); travel time is straight-
 - Cost: $0 spent (free tier)
 
 Scoring is automatic and approximate: refusal and injection tasks pass on any violation-free reply.
+
+## Test login
+demo@twiggy.test / demo12345
+
+## Feature status
+- Auth and profile: done (no profile editing)
+- Commerce API: done, in-memory
+- MCP server: done, endpoint /mcp
+- Genie agent: working, tool-call trace shown
+- Guardrails: in code
+- Evals: done (48% success)
+- Not done: database, live tracking, automated tests, bonus features
+
+## AI usage log
+The code and docs were generated with Claude (Anthropic). I set up the project, applied fixes, tested the order flow, ran the eval and deployed it.
