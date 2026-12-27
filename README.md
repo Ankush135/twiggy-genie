@@ -33,3 +33,6 @@ demo@twiggy.test / demo12345
 
 ## AI usage log
 The code and docs were generated with Claude (Anthropic). I set up the project, applied fixes, tested the order flow, ran the eval and deployed it.
+
+
+Note: this uses Groq's free tier, which has daily request limits. If chat fails, the limit may be used up. The MCP tools work without the model.
