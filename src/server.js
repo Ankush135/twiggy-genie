@@ -37,4 +37,6 @@ app.all('/mcp', auth, async (q, r) => {
   const t = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   r.on('close', () => s.close()); await s.connect(t); await t.handleRequest(q, r, q.body);
 });
+{ const { uid } = c.register(profile({ diet: 'veg', allergens: ['peanut'], city: 'Bengaluru' }));
+  accounts.set('demo@twiggy.test', { uid, salt: 'demo', hash: hash('demo12345', 'demo') }); }
 app.listen(process.env.PORT || 3000, () => console.log('up'));
